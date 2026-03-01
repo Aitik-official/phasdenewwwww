@@ -229,3 +229,25 @@ input[type="range"]::-moz-range-thumb {
     /* Standard dark color for options */
   }
 }
+
+/* Modal text and placeholder black for clear visibility (utilities layer overrides base) */
+@layer utilities {
+  .modal-placeholder-black input,
+  .modal-placeholder-black textarea,
+  .modal-placeholder-black select {
+    color: #111827 !important;
+  }
+
+  .modal-placeholder-black input::placeholder,
+  .modal-placeholder-black textarea::placeholder,
+  .modal-placeholder-black ::placeholder {
+    color: #111827 !important;
+    opacity: 1;
+  }
+
+  .modal-placeholder-black :-ms-input-placeholder,
+  .modal-placeholder-black ::-ms-input-placeholder {
+    color: #111827 !important;
+    opacity: 1;
+  }
+}

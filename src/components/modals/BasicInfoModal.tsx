@@ -102,7 +102,7 @@ export default function BasicInfoModal({
       {/* Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div
-          className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto"
+          className="modal-placeholder-black bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Modal Header */}
@@ -142,7 +142,7 @@ export default function BasicInfoModal({
                     type="text"
                     value={firstNameValue}
                     onChange={(e) => setFirstNameValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                   />
                 </div>
 
@@ -155,7 +155,7 @@ export default function BasicInfoModal({
                     type="text"
                     value={middleNameValue}
                     onChange={(e) => setMiddleNameValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                   />
                 </div>
 
@@ -168,7 +168,7 @@ export default function BasicInfoModal({
                     type="text"
                     value={lastNameValue}
                     onChange={(e) => setLastNameValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                   />
                 </div>
               </div>
@@ -187,7 +187,7 @@ export default function BasicInfoModal({
                       type="email"
                       value={emailValue}
                       onChange={(e) => setEmailValue(e.target.value)}
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                     />
                     <button className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700">
                       Verified
@@ -204,7 +204,7 @@ export default function BasicInfoModal({
                     <select
                       value={phoneCode}
                       onChange={(e) => setPhoneCode(e.target.value)}
-                      className="w-36 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white"
+                      className="w-36 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white text-gray-900"
                     >
                       <option>+1 (USA)</option>
                       <option>+44 (UK)</option>
@@ -214,7 +214,7 @@ export default function BasicInfoModal({
                       type="tel"
                       value={phoneValue}
                       onChange={(e) => setPhoneValue(e.target.value)}
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                     />
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function BasicInfoModal({
                       value={dobValue}
                       onChange={(e) => setDobValue(e.target.value)}
                       onClick={() => dateInputRef.current?.showPicker()}
-                      className="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                      className="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                     />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ export default function BasicInfoModal({
                     type="text"
                     value={cityValue}
                     onChange={(e) => setCityValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-900 placeholder:text-gray-900"
                   />
                 </div>
 
@@ -273,7 +273,7 @@ export default function BasicInfoModal({
                   <select
                     value={genderValue}
                     onChange={(e) => setGenderValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white text-gray-900"
                   >
                     <option value="">Select Gender</option>
                     <option>Male</option>
@@ -291,7 +291,7 @@ export default function BasicInfoModal({
                   <select
                     value={countryValue}
                     onChange={(e) => setCountryValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white text-gray-900"
                   >
                     <option value="">Select Country</option>
                     <option>United States</option>
@@ -309,7 +309,7 @@ export default function BasicInfoModal({
                   <select
                     value={employmentValue}
                     onChange={(e) => setEmploymentValue(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none appearance-none bg-white text-gray-900"
                   >
                     <option value="">Select Status</option>
                     <option>Employed</option>
