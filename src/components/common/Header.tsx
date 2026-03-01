@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 
 export default function Header({ showNav = true }: { showNav?: boolean }) {
-    const router = useRouter();
+  const router = useRouter();
     const pathname = usePathname();
     const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
@@ -104,7 +104,6 @@ export default function Header({ showNav = true }: { showNav?: boolean }) {
                 {/* Left: Logo and Hamburger */}
                 <div className="flex items-center gap-4">
                     {/* Hamburger Button - Mobile only */}
-                    {showNav && (
                     <button
                         type="button"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -128,7 +127,6 @@ export default function Header({ showNav = true }: { showNav?: boolean }) {
                             )}
                         </svg>
                     </button>
-                    )}
 
                     <Image
                         src="/SAASA%20Logo.png"
@@ -141,9 +139,8 @@ export default function Header({ showNav = true }: { showNav?: boolean }) {
                 </div>
 
                 {/* Navigation Container - Desktop only */}
-                {showNav && (
                 <nav
-                    className="relative hidden lg:flex items-center gap-1 px-1.5 py-1.5 rounded-full"
+                    className="relative hidden lg:flex items-center gap-1 px-2 py-2.5 rounded-full"
                     style={{
                         background: '#FFFFFF',
                         boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
@@ -176,7 +173,7 @@ export default function Header({ showNav = true }: { showNav?: boolean }) {
                                     }`}
                                 style={{
                                     fontFamily: 'Inter, sans-serif',
-                                    padding: 'var(--padding-p-2) var(--padding-p-3)',
+                                    padding: '10px 16px',
                                 }}
                             >
                                 {item.label}
@@ -184,10 +181,9 @@ export default function Header({ showNav = true }: { showNav?: boolean }) {
                         );
                     })}
                 </nav>
-                )}
 
                 {/* Mobile Menu Overlay */}
-                {showNav && isMobileMenuOpen && (
+                {isMobileMenuOpen && (
                     <div className="mobile-menu fixed inset-0 z-10002 lg:hidden">
                         {/* Backdrop */}
                         <div

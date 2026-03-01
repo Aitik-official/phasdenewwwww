@@ -131,12 +131,6 @@ export default function ProfilePage() {
           status: summaryText ? 'Partially Completed' : 'Missing Info',
           hasInfo: !!summaryText || true, // Always show as hasInfo since we have default text
           data: summaryText || 'No summary added yet.'
-        },
-        {
-          name: 'Gap Explanation',
-          status: gapExplanationData ? 'Completed' : 'Missing Info',
-          hasInfo: !!gapExplanationData,
-          data: gapExplanationData
         }
       ]
     },
@@ -161,6 +155,12 @@ export default function ProfilePage() {
           status: internshipData ? 'Completed' : 'Missing Info',
           hasInfo: !!internshipData,
           data: internshipData
+        },
+        {
+          name: 'Gap Explanation',
+          status: gapExplanationData ? 'Completed' : 'Missing Info',
+          hasInfo: !!gapExplanationData,
+          data: gapExplanationData
         }
       ]
     },
@@ -225,7 +225,7 @@ export default function ProfilePage() {
       setIsBasicInfoModalOpen(true);
     } else if (category === 'PERSONAL DETAILS' && itemName === 'Summary') {
       setIsSummaryModalOpen(true);
-    } else if (category === 'PERSONAL DETAILS' && itemName === 'Gap Explanation') {
+    } else if (category === 'WORK HISTORY' && itemName === 'Gap Explanation') {
       setIsGapExplanationModalOpen(true);
     } else if (category === 'WORK HISTORY' && itemName === 'Work Experience') {
       setIsWorkExperienceModalOpen(true);
@@ -268,7 +268,7 @@ export default function ProfilePage() {
     } else if (category === 'PERSONAL DETAILS' && itemName === 'Summary') {
       setSummaryText('');
       setIsSummaryModalOpen(true);
-    } else if (category === 'PERSONAL DETAILS' && itemName === 'Gap Explanation') {
+    } else if (category === 'WORK HISTORY' && itemName === 'Gap Explanation') {
       setGapExplanationData(undefined);
       setIsGapExplanationModalOpen(true);
     } else if (category === 'WORK HISTORY' && itemName === 'Work Experience') {

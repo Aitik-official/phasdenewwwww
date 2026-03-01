@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import Header from "@/components/common/Header";
-import DashboardContainer from "../../components/layout/DashboardContainer";
+import Header from "../../components/common/Header";
 
 export default function CandidateDashboardPage() {
   const router = useRouter();
@@ -123,7 +122,7 @@ export default function CandidateDashboardPage() {
 
   return (
     <div
-      className="min-h-screen overflow-x-hidden"
+      className="min-h-screen"
       style={{
         background: "linear-gradient(135deg, #fde9d4, #fafbfb, #bddffb)",
       }}
@@ -452,32 +451,38 @@ export default function CandidateDashboardPage() {
 
 
       {/* Main Content */}
-      <main className="w-full overflow-x-hidden py-6 sm:py-8">
-        <DashboardContainer>
+      <main className="mx-auto max-w-[1414px] px-6 py-8">
+        <div className="mx-auto max-w-7xl">
           {/* Welcome Section */}
-          <div className="mb-6 sm:mb-8">
+          <div className="mb-8">
             <h1
-              className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold text-gray-900 mb-2 wrap-break-word"
               style={{
                 fontFamily: "Inter, sans-serif",
+                fontSize: "36px",
+                fontWeight: 700,
+                color: "#111827",
+                marginBottom: "8px",
                 letterSpacing: "-0.5px",
               }}
             >
               Welcome Sachin !
             </h1>
             <p
-              className="text-xs sm:text-sm lg:text-base text-gray-600 mb-4 sm:mb-6 wrap-break-word"
               style={{
                 fontFamily: "Inter, sans-serif",
+                fontSize: "15px",
+                color: "#6B7280",
+                marginBottom: "24px",
+                fontWeight: 400,
               }}
             >
               Your AI-powered job search dashboard. Last updated today.
             </p>
 
             {/* Quick Action Icons and Key Metrics Cards - Same Row */}
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 lg:gap-0 mb-6 sm:mb-8">
+            <div className="flex items-center justify-between mb-8">
               {/* Quick Action Icons - Left Side */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+              <div className="flex items-center gap-4">
                 {/* Search Icon - Expands to Input */}
                 <div
                   className="group relative h-12 rounded-full flex items-center transition-all duration-700 ease-in-out cursor-pointer shadow-md overflow-hidden"
@@ -494,7 +499,7 @@ export default function CandidateDashboardPage() {
                     e.currentTarget.style.backgroundColor = "#1F2937";
                   }}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 flex-shrink-0">
                     <svg
                       width="20"
                       height="20"
@@ -541,9 +546,8 @@ export default function CandidateDashboardPage() {
                     e.currentTarget.style.width = "48px";
                     e.currentTarget.style.backgroundColor = "#1F2937";
                   }}
-                  onClick={() => router.push('/aicveditor')}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 flex-shrink-0">
                     <svg
                       width="20"
                       height="20"
@@ -581,7 +585,7 @@ export default function CandidateDashboardPage() {
                   }}
                   onClick={() => router.push("/applications")}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 flex-shrink-0">
                     <svg
                       width="20"
                       height="20"
@@ -621,7 +625,7 @@ export default function CandidateDashboardPage() {
                   }}
                   onClick={() => router.push("/courses")}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 flex-shrink-0">
                     <svg
                       width="20"
                       height="20"
@@ -644,11 +648,11 @@ export default function CandidateDashboardPage() {
               </div>
 
               {/* Key Metrics Cards - Right Side */}
-              <div className="flex flex-wrap items-center gap-4 lg:gap-6">
+              <div className="flex items-center gap-6">
                 {/* Active Applications Card */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#FEF3E2" }}>
-                    <svg width="20" height="20" className="sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: "#FEF3E2" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                       <circle cx="9" cy="7" r="4"></circle>
                       <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -656,29 +660,29 @@ export default function CandidateDashboardPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-bold text-gray-700 leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>36</p>
-                    <p className="text-xs sm:text-sm text-gray-700 mt-1" style={{ fontFamily: "Inter, sans-serif" }}>Active Applications</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "32px", fontWeight: 700, color: "#374151", margin: 0, lineHeight: "1.2" }}>36</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", color: "#374151", margin: 0, marginTop: "4px" }}>Active Applications</p>
                   </div>
                 </div>
 
                 {/* Interviews Card */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#FEF3E2" }}>
-                    <svg width="20" height="20" className="sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: "#FEF3E2" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                     </svg>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-bold text-gray-700 leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>3</p>
-                    <p className="text-xs sm:text-sm text-gray-700 mt-1" style={{ fontFamily: "Inter, sans-serif" }}>Interviews</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "32px", fontWeight: 700, color: "#374151", margin: 0, lineHeight: "1.2" }}>3</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", color: "#374151", margin: 0, marginTop: "4px" }}>Interviews</p>
                   </div>
                 </div>
 
                 {/* Saved Jobs Card */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#FEF3E2" }}>
-                    <svg width="20" height="20" className="sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: "#FEF3E2" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M4 7h16"></path>
                       <path d="M4 12h16"></path>
                       <path d="M4 17h16"></path>
@@ -689,8 +693,8 @@ export default function CandidateDashboardPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-bold text-gray-700 leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>52</p>
-                    <p className="text-xs sm:text-sm text-gray-700 mt-1" style={{ fontFamily: "Inter, sans-serif" }}>Saved Jobs</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "32px", fontWeight: 700, color: "#374151", margin: 0, lineHeight: "1.2" }}>52</p>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", color: "#374151", margin: 0, marginTop: "4px" }}>Saved Jobs</p>
                   </div>
                 </div>
               </div>
@@ -700,31 +704,26 @@ export default function CandidateDashboardPage() {
           {/* First Row: Three Columns - Profile, Application Status, Notifications */}
           <div className="flex items-start justify-center mb-6" style={{ gap: "24px" }}>
             {/* Left Column: Profile Card */}
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <div
-                className="bg-white overflow-hidden transition-all duration-500 ease-out hover:scale-[1.05] cursor-pointer w-full max-w-full group"
+                className="bg-white rounded-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] cursor-pointer"
                 style={{
+                  width: "356px",
+                  height: "377px",
                   borderRadius: "6px",
                   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.08)",
                   position: "relative",
-                  aspectRatio: "356/377",
-                  maxWidth: "min(100%, 356px)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = "0px 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = "0px 4px 12px rgba(0, 0, 0, 0.08)";
                 }}
                 onClick={() => router.push("/profile")}
               >
                 {/* Profile Picture with Gradient Overlay */}
-                <div className="relative w-full h-full overflow-hidden">
+                <div className="relative w-full" style={{ height: "377px" }}>
                   <Image
                     src="/Gemini_Generated_Image_xxo7twxxo7twxxo7.png"
                     alt="Sachin Dubey"
-                    fill
-                    className="object-cover"
+                    width={356}
+                    height={377}
+                    className="w-full h-full object-cover"
                   />
                   {/* White Gradient Overlay - Linear gradient: transparent white (0% opacity) at 70% to opaque white (100% opacity) at 100% (bottom 30% has white overlay) */}
                   <div
@@ -735,31 +734,50 @@ export default function CandidateDashboardPage() {
                     }}
                   />
                   {/* Text Overlay - Bottom Left */}
-                  <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 z-10 min-w-0">
-                    <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900 mb-1 line-clamp-1 wrap-break-word" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <div className="absolute bottom-0 left-0 right-0 p-4" style={{ zIndex: 10 }}>
+                    <h3
+                      style={{
+                        fontFamily: "Inter, sans-serif",
+                        fontSize: "16px",
+                        fontWeight: 600,
+                        color: "#111827",
+                        marginBottom: "4px",
+                      }}
+                    >
                       Sachin Dubey
                     </h3>
-                    <p className="text-[10px] sm:text-xs lg:text-sm text-gray-900 mb-0.5 line-clamp-1 wrap-break-word" style={{ fontFamily: "Inter, sans-serif" }}>
+                    <p
+                      style={{
+                        fontFamily: "Inter, sans-serif",
+                        fontSize: "14px",
+                        color: "#111827",
+                        marginBottom: "4px",
+                      }}
+                    >
                       Senior Frontend
                     </p>
-                    <p className="text-[10px] sm:text-xs lg:text-sm text-gray-900 line-clamp-1 wrap-break-word" style={{ fontFamily: "Inter, sans-serif" }}>
+                    <p
+                      style={{
+                        fontFamily: "Inter, sans-serif",
+                        fontSize: "14px",
+                        color: "#111827",
+                      }}
+                    >
                       Developer
                     </p>
                   </div>
                   {/* View Button - Bottom Right */}
                   <button
-                    className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 hover:scale-105 backdrop-blur-md z-10"
+                    className="absolute bottom-4 right-4 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 backdrop-blur-md"
                     style={{
                       background: "#000000",
                       color: "#FFFFFF",
                       fontFamily: "Inter, sans-serif",
+                      zIndex: 10,
                       borderRadius: "10px",
                       boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
                     }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      router.push("/profile");
-                    }}
+                    onClick={() => router.push("/profile")}
                   >
                     View Profile
                   </button>
@@ -768,26 +786,34 @@ export default function CandidateDashboardPage() {
             </div>
 
             {/* Middle Column: Application Status */}
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <div
-                className="shrink-0 bg-white transition-all duration-300 hover:scale-[1.01]"
+                className="flex-shrink-0 bg-white transition-all duration-300 hover:scale-[1.01]"
                 style={{
+                  width: "580px",
+                  height: "378px",
                   borderRadius: "6px",
                   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
+                  padding: "24px",
                   position: "relative",
                   cursor: "pointer",
-                  height: "100%",
                 }}
                 onClick={() => router.push("/applications")}
               >
-                <h2 className="mb-4 text-sm sm:text-base lg:text-lg font-semibold text-gray-900 wrap-break-word" style={{ fontFamily: "Inter, sans-serif" }}>
+                <h2
+                  className="mb-4"
+                  style={{
+                    fontFamily: "Inter, sans-serif",
+                    fontSize: "18px",
+                    fontWeight: 600,
+                    color: "#111827",
+                  }}
+                >
                   Application Status
                 </h2>
                 <div className="flex items-start gap-6" style={{ marginLeft: "10px", marginTop: "37.68px" }}>
                   <div
-                    className="relative shrink-0"
+                    className="relative flex-shrink-0"
                     style={{
                       width: "280px",
                       height: "280px",
@@ -908,7 +934,7 @@ export default function CandidateDashboardPage() {
                       })()}
                     </svg>
                     <div
-                      className="absolute flex flex-col items-center justify-center min-w-0 px-2"
+                      className="absolute flex flex-col items-center justify-center"
                       style={{
                         top: "50%",
                         left: "50%",
@@ -920,12 +946,11 @@ export default function CandidateDashboardPage() {
                       }}
                     >
                       <span
-                        className="text-center wrap-break-word"
                         style={{
                           fontFamily: "Arimo, sans-serif",
-                          fontSize: "clamp(24px, 4vw, 44.33px)",
+                          fontSize: "44.33px",
                           fontWeight: 400,
-                          lineHeight: "1",
+                          lineHeight: "44.3px",
                           letterSpacing: "0px",
                           color: "#1A1A1A",
                         }}
@@ -933,10 +958,9 @@ export default function CandidateDashboardPage() {
                         {totalApplications}
                       </span>
                       <span
-                        className="mt-1 text-center text-[9px] sm:text-[10px] lg:text-xs wrap-break-word px-1"
+                        className="mt-1 text-xs"
                         style={{
                           fontFamily: "Inter, sans-serif",
-                          fontSize: "clamp(9px, 1.2vw, 12px)",
                           color: "#6B7280",
                         }}
                       >
@@ -944,19 +968,18 @@ export default function CandidateDashboardPage() {
                       </span>
                     </div>
                   </div>
-                  <div className="flex-1 space-y-2 sm:space-y-2.5 min-w-0 w-full lg:w-auto hidden lg:block">
+                  <div className="flex-1 space-y-2 text-sm" style={{ marginTop: "40px" }}>
                     {applicationStatus.map((item) => (
-                      <div key={item.label} className="flex items-center justify-between gap-2 sm:gap-3 min-w-0 w-full">
-                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                      <div key={item.label} className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
                           <span
-                            className="h-2 w-2 rounded-full shrink-0"
+                            className="h-2 w-2 rounded-full"
                             style={{ backgroundColor: item.color }}
                           />
                           <span
-                            className="truncate wrap-break-word text-xs sm:text-sm"
                             style={{
                               fontFamily: "Inter, sans-serif",
-                              fontSize: "clamp(11px, 1.5vw, 13px)",
+                              fontSize: "13px",
                               color: "#4B5563",
                             }}
                           >
@@ -964,10 +987,9 @@ export default function CandidateDashboardPage() {
                           </span>
                         </div>
                         <span
-                          className="shrink-0 text-xs sm:text-sm font-medium"
                           style={{
                             fontFamily: "Inter, sans-serif",
-                            fontSize: "clamp(11px, 1.5vw, 13px)",
+                            fontSize: "13px",
                             color: "#111827",
                           }}
                         >
@@ -980,23 +1002,27 @@ export default function CandidateDashboardPage() {
               </div>
             </div>
 
-            {/* Right Column: Notifications card */}
-            <div className="shrink-0">
+            {/* Right Column: Notifications */}
+            <div className="flex-shrink-0">
               <div
                 className="bg-white overflow-hidden transition-all duration-300 hover:scale-[1.01] w-full max-w-full mx-auto h-full"
                 style={{
-                  maxWidth: "min(100%, 400px)",
+                  width: "430px",
+                  height: "378px",
                   borderRadius: "6px",
                   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.08)",
-                  padding: "clamp(16px, 4vw, 24px)",
+                  padding: "20px 24px",
                   cursor: "pointer",
                 }}
                 onClick={() => router.push("/notification")}
               >
                 <h2
-                  className="mb-4 text-sm sm:text-base lg:text-lg font-semibold text-gray-900 wrap-break-word"
+                  className="mb-4"
                   style={{
                     fontFamily: "Inter, sans-serif",
+                    fontSize: "16px",
+                    fontWeight: 600,
+                    color: "#111827",
                   }}
                 >
                   Notifications
@@ -1009,13 +1035,14 @@ export default function CandidateDashboardPage() {
                         } ${index === 0 && !isRotating ? "animate-notification-in" : ""
                         } hover:bg-gray-50`}
                       style={{
-                        padding: "8px 12px",
-                        minHeight: "56px",
+                        width: "390px",
+                        height: "56px",
+                        padding: "0 12px",
                       }}
                     >
                       {/* Left: Icon Box */}
                       <div
-                        className="shrink-0 flex items-center justify-center rounded-xl"
+                        className="flex-shrink-0 flex items-center justify-center rounded-xl"
                         style={{
                           width: "44px",
                           height: "44px",
@@ -1031,18 +1058,17 @@ export default function CandidateDashboardPage() {
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           />
-                          <circle cx="18" cy="8" r="1.5" stroke="#28A8DF" strokeWidth="1.5" />
-                          <circle cx="6" cy="16" r="1.5" stroke="#28A8DF" strokeWidth="1.5" />
+                          <circle cx="18" cy="8" r="1.5" stroke="#3B82F6" strokeWidth="1.5" />
+                          <circle cx="6" cy="16" r="1.5" stroke="#3B82F6" strokeWidth="1.5" />
                         </svg>
                       </div>
 
                       {/* Middle: Message */}
                       <div className="flex-1 min-w-0">
                         <p
-                          className="line-clamp-2 wrap-break-word text-xs sm:text-sm"
                           style={{
                             fontFamily: "Inter, sans-serif",
-                            fontSize: "clamp(12px, 2vw, 14px)",
+                            fontSize: "14px",
                             fontWeight: 400,
                             color: "#111827",
                             lineHeight: "1.4",
@@ -1053,20 +1079,20 @@ export default function CandidateDashboardPage() {
                       </div>
 
                       {/* Right: Status/Time Stack */}
-                      <div className="flex flex-col items-end shrink-0" style={{ gap: "4px" }}>
+                      <div className="flex flex-col items-end flex-shrink-0" style={{ gap: "4px" }}>
                         <span
-                          className="px-2 sm:px-3 py-1 rounded-full text-center whitespace-nowrap shrink-0"
+                          className="px-3 py-1 rounded-full text-center"
                           style={{
                             backgroundColor: "#111827", // Navy
                             color: "#FFFFFF",
                             fontSize: "10px",
                             fontWeight: 600,
+                            minWidth: "44px",
                           }}
                         >
                           {item.type}
                         </span>
                         <span
-                          className="whitespace-nowrap text-xs"
                           style={{
                             fontFamily: "Inter, sans-serif",
                             fontSize: "11px",
@@ -1086,29 +1112,52 @@ export default function CandidateDashboardPage() {
           {/* Second Row: Application Tasks and CV Score Tracker */}
           <div className="flex items-start justify-center mb-6" style={{ gap: "24px" }}>
             {/* Left: Hiring Signals Card */}
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <div
-                className="shrink-0 bg-[#333333] transition-all duration-300 hover:scale-[1.01]"
+                className="flex-shrink-0 bg-[#333333] transition-all duration-300 hover:scale-[1.01]"
                 style={{
+                  width: "960px",
+                  height: "229px",
                   borderRadius: "6px",
                   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.15)",
+                  padding: "24px",
                   position: "relative",
                   color: "#FFFFFF",
                 }}
               >
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 min-w-0">
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-sm sm:text-base lg:text-lg xl:text-xl font-normal mb-1 text-white wrap-break-word line-clamp-2" style={{ fontFamily: "Inter, sans-serif" }}>
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2
+                      style={{
+                        fontFamily: "Inter, sans-serif",
+                        fontSize: "20px",
+                        fontWeight: 400,
+                        marginBottom: "4px",
+                      }}
+                    >
                       Hiring Signals for You
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#9095A1] wrap-break-word line-clamp-2" style={{ fontFamily: "Inter, sans-serif" }}>
+                    <p
+                      style={{
+                        fontFamily: "Inter, sans-serif",
+                        fontSize: "13px",
+                        color: "#9CA3AF",
+                      }}
+                    >
                       AI insights based on current job market & your profile
                     </p>
                   </div>
-                  <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-600 hover:bg-gray-700 transition-colors shrink-0 text-xs sm:text-sm font-medium text-white whitespace-nowrap" style={{ fontFamily: "Inter, sans-serif" }}>
+                  <button
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-600 hover:bg-gray-700 transition-colors"
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 500,
+                      color: "#FFFFFF",
+                    }}
+                  >
                     View Job Trends
-                    <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -1116,28 +1165,28 @@ export default function CandidateDashboardPage() {
                 </div>
 
                 {/* Grid Content */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="grid grid-cols-[1.2fr_1fr_1.5fr_1fr] gap-4">
                   {/* Roles in Demand */}
-                  <div className="min-w-0">
-                    <h3 className="wrap-break-word" style={{ fontSize: "clamp(9px, 1vw, 10px)", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>ROLES IN DEMAND</h3>
+                  <div>
+                    <h3 style={{ fontSize: "10px", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>ROLES IN DEMAND</h3>
                     <div className="space-y-3">
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <span className="group-hover:text-orange-400 transition-colors duration-300 text-xs sm:text-sm font-medium cursor-pointer truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>Frontend Developer</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FC9620" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:scale-110 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] font-medium cursor-pointer transition-all duration-300 hover:translate-x-1">
+                        <span className="group-hover:text-orange-400 transition-colors duration-300">Frontend Developer</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:scale-110">
                           <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                           <polyline points="17 6 23 6 23 12"></polyline>
                         </svg>
                       </div>
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <span className="group-hover:text-orange-400 transition-colors duration-300 text-xs sm:text-sm font-medium cursor-pointer truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>React Engineer</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FC9620" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:scale-110 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] font-medium cursor-pointer transition-all duration-300 hover:translate-x-1">
+                        <span className="group-hover:text-orange-400 transition-colors duration-300">React Engineer</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:scale-110">
                           <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                           <polyline points="17 6 23 6 23 12"></polyline>
                         </svg>
                       </div>
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <span className="group-hover:text-gray-200 transition-colors duration-300 text-xs sm:text-sm font-medium cursor-pointer truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>UI Engineer</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] font-medium cursor-pointer transition-all duration-300 hover:translate-x-1">
+                        <span className="group-hover:text-gray-200 transition-colors duration-300">UI Engineer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1">
                           <line x1="5" y1="12" x2="19" y2="12"></line>
                           <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
@@ -1146,43 +1195,42 @@ export default function CandidateDashboardPage() {
                   </div>
 
                   {/* Top Locations */}
-                  <div className="min-w-0">
-                    <h3 className="wrap-break-word" style={{ fontSize: "clamp(9px, 1vw, 10px)", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>TOP LOCATIONS</h3>
+                  <div>
+                    <h3 style={{ fontSize: "10px", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>TOP LOCATIONS</h3>
                     <div className="space-y-3">
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FC9620" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
                           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                           <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <span className="text-xs sm:text-sm text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400 truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>Remote</span>
+                        Remote
                       </div>
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FC9620" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
                           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                           <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <span className="text-xs sm:text-sm text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400 truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>Bangalore</span>
+                        Bangalore
                       </div>
-                      <div className="group flex items-center gap-2 min-w-0">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FC9620" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 shrink-0">
+                      <div className="group flex items-center gap-2 text-[13px] text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }} className="transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
                           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                           <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <span className="text-xs sm:text-sm text-gray-300 cursor-pointer transition-all duration-300 group-hover:text-orange-400 truncate wrap-break-word flex-1 min-w-0" style={{ fontSize: "clamp(11px, 1.2vw, 13px)" }}>Berlin</span>
+                        Berlin
                       </div>
                     </div>
                   </div>
 
                   {/* Skills */}
-                  <div className="min-w-0">
-                    <h3 className="wrap-break-word" style={{ fontSize: "clamp(9px, 1vw, 10px)", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>SKILLS INCREASING INTERVIEW CHANCES</h3>
-                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <div>
+                    <h3 style={{ fontSize: "10px", fontWeight: 600, color: "#9CA3AF", marginBottom: "12px", letterSpacing: "0.05em" }}>SKILLS INCREASING INTERVIEW CHANCES</h3>
+                    <div className="grid grid-cols-2 gap-3">
                       {["React Hooks", "System Design", "AWS Basics"].map((skill) => (
                         <span
                           key={skill}
-                          className="px-2 py-1 rounded-full bg-[#4B4B4B] text-[10px] sm:text-[11px] font-medium text-gray-200 text-center cursor-pointer transition-all duration-300 hover:bg-[#FC9620] hover:scale-105 hover:text-black active:scale-95 shadow-sm wrap-break-word line-clamp-1"
-                          style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(10px, 1.1vw, 11px)" }}
-                          title={skill}
+                          className="px-2 py-1 rounded-full bg-[#4B4B4B] text-[11px] font-medium text-gray-200 text-center cursor-pointer transition-all duration-300 hover:bg-[#F97316] hover:scale-105 hover:text-black active:scale-95 shadow-sm"
+                          style={{ fontFamily: "Inter, sans-serif" }}
                         >
                           {skill}
                         </span>
@@ -1191,13 +1239,13 @@ export default function CandidateDashboardPage() {
                   </div>
 
                   {/* Market Fit */}
-                  <div className="group cursor-pointer min-w-0">
-                    <h3 className="wrap-break-word" style={{ fontSize: "clamp(9px, 1vw, 10px)", fontWeight: 600, color: "#9CA3AF", marginBottom: "10px", letterSpacing: "0.05em" }}>YOUR MARKET FIT</h3>
-                    <div className="flex flex-col min-w-0">
-                      <span className="transition-all duration-500 group-hover:scale-110 origin-left wrap-break-word" style={{ fontSize: "clamp(24px, 3vw, 32px)", fontWeight: 400, color: "#FC9620", lineHeight: "1" }}>78%</span>
-                      <span className="wrap-break-word" style={{ fontSize: "clamp(10px, 1.2vw, 11px)", color: "#9CA3AF", marginTop: "8px", marginBottom: "12px" }}>match with current openings</span>
+                  <div className="group cursor-pointer">
+                    <h3 style={{ fontSize: "10px", fontWeight: 600, color: "#9CA3AF", marginBottom: "10px", letterSpacing: "0.05em" }}>YOUR MARKET FIT</h3>
+                    <div className="flex flex-col">
+                      <span className="transition-all duration-500 group-hover:scale-110 origin-left" style={{ fontSize: "32px", fontWeight: 400, color: "#F97316", lineHeight: "1" }}>78%</span>
+                      <span style={{ fontSize: "11px", color: "#9CA3AF", marginTop: "8px", marginBottom: "12px" }}>match with current openings</span>
                       <div className="relative w-full h-1.5 bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-[#FC9620] rounded-full transition-all duration-700 ease-out group-hover:shadow-[0_0_8px_rgba(249,115,22,0.6)]" style={{ width: "78%" }}></div>
+                        <div className="h-full bg-[#F97316] rounded-full transition-all duration-700 ease-out group-hover:shadow-[0_0_8px_rgba(249,115,22,0.6)]" style={{ width: "78%" }}></div>
                         <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse"></div>
                       </div>
                     </div>
@@ -1207,14 +1255,15 @@ export default function CandidateDashboardPage() {
             </div>
 
             {/* Right: CV Score Card */}
-            <div className="shrink-0">
+            <div className="flex-shrink-0">
               <div
-                className="shrink-0 bg-[#FFF9F2] transition-all duration-300 hover:scale-[1.01]"
+                className="flex-shrink-0 bg-[#FFF9F2] transition-all duration-300 hover:scale-[1.01]"
                 style={{
-                  maxWidth: "min(100%, 430px)",
+                  width: "430px",
+                  height: "229px",
                   borderRadius: "6px",
                   boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.08)",
-                  padding: "clamp(24px, 6vw, 32px) clamp(20px, 5vw, 24px)",
+                  padding: "32px 24px",
                   display: "flex",
                   flexDirection: "column",
                   position: "relative",
@@ -1224,19 +1273,23 @@ export default function CandidateDashboardPage() {
                 onClick={() => router.push("/cvscore")}
               >
                 {/* Header */}
-                <div className="flex items-start justify-between gap-2 min-w-0">
+                <div className="flex items-start justify-between">
                   <h2
-                    className="text-base sm:text-2xl lg:text-xl xl:text-2xl font-light text-gray-900 wrap-break-word flex-1 min-w-0"
                     style={{
                       fontFamily: "Inter, sans-serif",
+                      fontSize: "24px",
+                      fontWeight: 300,
+                      color: "#111827",
                     }}
                   >
                     CV Score
                   </h2>
                   <span
-                    className="text-2xl sm:text-lg lg:text-3xl xl:text-4xl font-light text-gray-900 shrink-0 whitespace-nowrap"
                     style={{
                       fontFamily: "Inter, sans-serif",
+                      fontSize: "42px",
+                      fontWeight: 300,
+                      color: "#111827",
                     }}
                   >
                     82%
@@ -1290,7 +1343,7 @@ export default function CandidateDashboardPage() {
           <div className="flex items-start justify-center mb-6" style={{ gap: "24px" }}>
             {/* Left: Job Matches Card */}
             <div
-              className="shrink-0 flex flex-col bg-white"
+              className="flex-shrink-0 flex flex-col bg-white"
               style={{
                 width: "960px",
                 height: "526px",
@@ -1382,7 +1435,7 @@ export default function CandidateDashboardPage() {
                     }}
                   >
                     {/* Icon */}
-                    <div className="shrink-0 transition-colors duration-300">
+                    <div className="flex-shrink-0 transition-colors duration-300">
                       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-black group-hover:text-blue-600">
                         <rect x="4" y="5" width="16" height="4" rx="1" stroke="currentColor" strokeWidth="2" />
                         <rect x="4" y="10" width="16" height="4" rx="1" stroke="currentColor" strokeWidth="2" />
@@ -1476,7 +1529,7 @@ export default function CandidateDashboardPage() {
 
             {/* Right: Recommended Courses Card */}
             <div
-              className="shrink-0 flex flex-col bg-white"
+              className="flex-shrink-0 flex flex-col bg-white"
               style={{
                 width: "430px",
                 height: "526px",
@@ -1526,28 +1579,87 @@ export default function CandidateDashboardPage() {
                   >
                     {/* Banner with Play Icon */}
                     <div
-                      key={index}
-                      className="flex flex-col p-4"
-                      style={{ fontFamily: "Inter, sans-serif" }}
+                      className="relative h-[100px] w-full flex items-center justify-center overflow-hidden"
+                      style={{
+                        backgroundColor: "#1F2937",
+                      }}
                     >
-                      <h3 className="text-sm font-semibold text-gray-900 mb-1 line-clamp-2">{course.title}</h3>
-                      <p className="text-xs text-gray-600 mb-2">{course.duration}</p>
-                      <button
-                        className="text-xs font-medium text-blue-600 hover:text-blue-700"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          router.push("/courses");
+                      {/* Code Background Overlay */}
+                      <div
+                        className="absolute inset-0 opacity-40 p-2"
+                        style={{
+                          fontFamily: "Monaco, 'Courier New', monospace",
+                          fontSize: "8px",
+                          color: "#E5E7EB",
+                          wordBreak: "break-all",
+                          lineHeight: "1.2",
+                          userSelect: "none",
                         }}
+                      >
+                        {course.code}
+                      </div>
+                      {/* Play Icon */}
+                      <div className="relative z-10">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    {/* Course Info */}
+                    <div className="p-3.5 flex flex-col gap-3">
+                      <div className="flex justify-between items-center">
+                        <h3
+                          style={{
+                            fontFamily: "Inter, sans-serif",
+                            fontSize: "16px",
+                            fontWeight: 600,
+                            color: "#111827",
+                          }}
+                        >
+                          {course.title}
+                        </h3>
+                        <span
+                          style={{
+                            fontFamily: "Inter, sans-serif",
+                            fontSize: "14px",
+                            color: "#111827",
+                          }}
+                        >
+                          {course.duration}
+                        </span>
+                      </div>
+                      <button
+                        className="w-full py-2.5 rounded-lg text-sm font-medium transition-colors"
+                        style={{
+                          backgroundColor: "#38B6FF",
+                          color: "#FFFFFF",
+                          border: "none",
+                          cursor: "pointer",
+                        }}
+                        onClick={() => router.push("/courses")}
                       >
                         View Course
                       </button>
                     </div>
                   </div>
                 ))}
-                </div>
               </div>
             </div>
-        </DashboardContainer>
+          </div>
+
+          {/* Fourth Row: Other Cards */}
+          <div className="flex items-start justify-center mb-6" style={{ gap: "24px" }}>
+            {/* Left Column */}
+            <div className="flex flex-col gap-6" style={{ width: "244px" }}>
+              {/* Additional content can go here */}
+            </div>
+
+            {/* Right Column */}
+            <div className="flex flex-col gap-6">
+            </div>
+          </div>
+        </div>
       </main>
 
       {/* Footer */}
