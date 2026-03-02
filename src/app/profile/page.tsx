@@ -142,12 +142,24 @@ export default function ProfilePage() {
           status: 'Completed',
           hasInfo: true,
           data: workExperienceData || {
-            jobTitle: 'Software Developer',
-            companyName: 'Tech Corp',
-            startDate: '2020-01-01',
-            endDate: '2023-12-31',
-            currentlyWorkHere: false,
-            workLocation: 'San Francisco, USA'
+            workExperiences: [{
+              id: '1',
+              jobTitle: 'Software Developer',
+              companyName: 'Tech Corp',
+              employmentType: 'Full-time',
+              industryDomain: 'Technology',
+              numberOfReportees: '',
+              startDate: '2020-01-01',
+              endDate: '2023-12-31',
+              currentlyWorkHere: false,
+              workLocation: 'San Francisco, USA',
+              workMode: 'On-site',
+              companyProfile: '',
+              companyTurnover: '',
+              keyResponsibilities: '',
+              achievements: '',
+              workSkills: []
+            }]
           }
         },
         {
@@ -646,32 +658,36 @@ export default function ProfilePage() {
 
                 {selectedItem.itemName === 'Work Experience' && (
                   <div>
-                    {workExperienceData ? (
-                      <div className="space-y-4">
-                        <div>
-                          <label className="text-sm font-medium text-gray-500 mb-1 block">Job Title</label>
-                          <p className="text-base text-gray-900">{workExperienceData.jobTitle}</p>
-                        </div>
-                        <div>
-                          <label className="text-sm font-medium text-gray-500 mb-1 block">Company Name</label>
-                          <p className="text-base text-gray-900">{workExperienceData.companyName}</p>
-                        </div>
-                        <div>
-                          <label className="text-sm font-medium text-gray-500 mb-1 block">Employment Type</label>
-                          <p className="text-base text-gray-900">{workExperienceData.employmentType}</p>
-                        </div>
-                        <div>
-                          <label className="text-sm font-medium text-gray-500 mb-1 block">Duration</label>
-                          <p className="text-base text-gray-900">
-                            {workExperienceData.startDate} - {workExperienceData.currentlyWorkHere ? 'Present' : workExperienceData.endDate}
-                          </p>
-                        </div>
-                        {workExperienceData.workLocation && (
-                          <div>
-                            <label className="text-sm font-medium text-gray-500 mb-1 block">Location</label>
-                            <p className="text-base text-gray-900">{workExperienceData.workLocation}</p>
+                    {workExperienceData?.workExperiences?.length ? (
+                      <div className="space-y-6">
+                        {workExperienceData.workExperiences.map((entry) => (
+                          <div key={entry.id} className="space-y-4 pb-4 border-b border-gray-200 last:border-0 last:pb-0">
+                            <div>
+                              <label className="text-sm font-medium text-gray-500 mb-1 block">Job Title</label>
+                              <p className="text-base text-gray-900">{entry.jobTitle}</p>
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-500 mb-1 block">Company Name</label>
+                              <p className="text-base text-gray-900">{entry.companyName}</p>
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-500 mb-1 block">Employment Type</label>
+                              <p className="text-base text-gray-900">{entry.employmentType}</p>
+                            </div>
+                            <div>
+                              <label className="text-sm font-medium text-gray-500 mb-1 block">Duration</label>
+                              <p className="text-base text-gray-900">
+                                {entry.startDate} - {entry.currentlyWorkHere ? 'Present' : entry.endDate}
+                              </p>
+                            </div>
+                            {entry.workLocation && (
+                              <div>
+                                <label className="text-sm font-medium text-gray-500 mb-1 block">Location</label>
+                                <p className="text-base text-gray-900">{entry.workLocation}</p>
+                              </div>
+                            )}
                           </div>
-                        )}
+                        ))}
                       </div>
                     ) : (
                       <p className="text-base text-gray-500">No work experience added yet.</p>
